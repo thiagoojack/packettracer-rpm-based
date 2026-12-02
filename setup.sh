@@ -118,10 +118,18 @@ install_appimage() {
   # The EULA was accepted above, so don't let the package ask again
   sudo DEBIAN_FRONTEND=noninteractive ./packettracer/postinst || return 1
 
+  # postinst runs as root and leaves root-owned files in the user's home
+  local user user_home dir
+  user=${SUDO_USER:-$USER}
+  user_home=$(getent passwd "$user" | cut -d: -f6)
+  for dir in "$user_home/.local/share/icons" "$user_home"/.local/share/applications/CiscoPacketTracer*.desktop; do
+    if [ -e "$dir" ]; then
+      sudo chown -R "$user:$(id -gn "$user")" "$dir" || return 1
+    fi
+  done
+
   # postinst normally creates a menu entry for the user who ran sudo.
   # Only add a system-wide one if it did not, to avoid duplicates.
-  local user_home
-  user_home=$(getent passwd "${SUDO_USER:-$USER}" | cut -d: -f6)
   if compgen -G "$user_home/.local/share/applications/CiscoPacketTracer-*.desktop" > /dev/null; then
     return 0
   fi
