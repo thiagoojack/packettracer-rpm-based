@@ -11,7 +11,8 @@ Easily install Cisco Packet Tracerin RPM based systems. This installation progra
 - [ ] Alma Linux 8  
 - [x] Alma Linux 9  
 - [ ] Centos Stream 8  
-- [x] Centos Stream 9  
+- [x] Centos Stream 9
+- [x] Fedora 45  
 - [x] Fedora 35  
 - [x] Fedora 36  
 - [x] Fedora 37  
